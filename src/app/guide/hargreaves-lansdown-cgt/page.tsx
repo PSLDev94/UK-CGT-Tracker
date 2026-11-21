@@ -7,9 +7,6 @@ export const metadata: Metadata = {
   title: "Hargreaves Lansdown Capital Gains Tax — How to Calculate It",
   description:
     "How to export your Hargreaves Lansdown transaction history and calculate your CGT. Check price units carefully. HL imports use assisted review with contract notes.",
-  alternates: {
-    canonical: "https://www.cgttracker.com/guide/hargreaves-lansdown-cgt",
-  },
 };
 
 export default function HargreavesLansdownCGTPage() {

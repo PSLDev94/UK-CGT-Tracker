@@ -1,5 +1,35 @@
 import { expect, test } from "@playwright/test";
 
+test("the share-matching guides explain the costs used in their examples", async ({ page }) => {
+  await page.goto("/guide/section-104-pool");
+  const article = page.locator(".guide-article");
+  await expect(article).toContainText("her broker charges £1.50 on each purchase");
+  await expect(article).toContainText("£544.00 for the shares and £4.50 in purchase fees");
+  await expect(article).toContainText("£260.00 − £219.40 = £40.60");
+  await expect(article).toContainText("600 shares, cost £329.10");
+  await expect(article).toContainText("1,000 shares, cost £610.60");
+
+  await page.goto("/guide/bed-and-breakfast-rule");
+  await expect(article).toContainText("£4.50 repurchase cost is £1.50 higher per share than the £3.00 pool cost");
+  await expect(article).toContainText("reduces the gain from £400 to £100");
+  await expect(article).toContainText("retains its 200 shares and £600 cost");
+});
+
+test("a 2025–26 loss-only claim is explained on the allowance checker and the filing guide", async ({ page }) => {
+  for (const url of ["/guide/sa108-how-to-fill-in", "/tools/cgt-allowance-checker"]) {
+    await page.goto(url);
+    const article = page.locator(".guide-article");
+    await expect(article).toContainText("complete SA108 to claim an allowable capital loss");
+    await expect(article).toContainText("claim the £300 loss on your Self Assessment return");
+    await expect(article).toContainText("never made a gain and are outside Self Assessment");
+    await expect(article.getByRole("link", { name: "Check the SA108 notes for your tax year" }))
+      .toHaveAttribute("href", /SA108-Notes-2026\.pdf$/);
+  }
+  await page.getByLabel("Tax year", { exact: true }).selectOption("2026-27");
+  await expect(page.locator(".guide-article")).not.toContainText("Loss-only example");
+  await expect(page.locator(".guide-article")).toContainText("final capital gains pages for this open tax year");
+});
+
 test("the public pool sale reconciles fees, gains, losses and a penny rounding adjustment", async ({
   page,
 }) => {

@@ -7,8 +7,7 @@ import { GuideLayout } from "@/components/guide-layout";
 export const metadata: Metadata = {
   title: "How to Calculate CGT on Trading 212 UK — Step by Step",
   description:
-    "How to export your Trading 212 transaction history and calculate your capital gains tax. Selected GBP ordinary-share exports are available for preview testing.",
-  alternates: { canonical: "https://www.cgttracker.com/guide/trading-212-cgt" },
+    "Export your Trading 212 Invest history for UK share CGT. See which dates to include and how to check GBP trade amounts, fees and missing records before saving.",
 };
 
 export default function Trading212CGTPage() {
@@ -194,16 +193,16 @@ export default function Trading212CGTPage() {
 
       <div className={`${styles.referenceBox} my-8 not-prose`}>
         <p className="text-sm text-green-900">
-          <strong>Skip the manual work:</strong> Selected Trading 212 GBP
-          ordinary-share layouts can be reviewed in the preview. Unsupported
-          records block saving. Reviewed transactions use{" "}
+          The import preview shows which Trading 212 ordinary-share trades it
+          can read and which need a contract note. Unsupported records block
+          saving. After you save the trades, the calculation applies{" "}
           <Link
             href="/guide/bed-and-breakfast-rule"
             className="underline font-medium"
           >
             same-day and 30-day matching
           </Link>
-          , Section 104 pooling, and calculation evidence for supported layouts.
+          {" and Section 104 pooling. "}
           {publicBillingMode() === "unavailable" ? "The CSV shows" : "The CSV and PDF evidence show"} gains and losses on the trades you imported.
         </p>
       </div>

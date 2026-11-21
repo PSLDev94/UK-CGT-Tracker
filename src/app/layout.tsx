@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { headers } from "next/headers";
-import { isProductionSite, productionOrigin, publicBillingMode, workspaceBillingEnabled } from "@/server/public-site";
+import { isProductionSite, productionOrigin, publicBillingMode, publicSearchHost, publicSearchPaths, workspaceBillingEnabled } from "@/server/public-site";
 import { hasPublicSession } from "@/server/public-session";
 import { PublicAccountProvider } from "@/ui/public-account";
 import type { Metadata } from "next";
@@ -8,7 +8,9 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const indexable = (await headers()).get("x-cgt-public-index") === "allow";
+  const requestHeaders = await headers();
+  const path = requestHeaders.get("x-cgt-public-path");
+  const indexable = publicSearchHost(requestHeaders.get("host")) && path !== null && publicSearchPaths.includes(path);
   const description = "Review your trading records and trace UK share gains across your taxable broker accounts.";
   return {
     title: {
@@ -17,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: isProductionSite() ? description : description + " CGT Tracker relaunch preview.",
     metadataBase: new URL(productionOrigin),
+    alternates: indexable ? { canonical: new URL(path, productionOrigin).href } : undefined,
     robots: { index: indexable, follow: indexable },
   };
 }

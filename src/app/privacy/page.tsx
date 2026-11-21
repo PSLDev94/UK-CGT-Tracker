@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PublicNav } from "@/components/public-nav";
 import { PublicFooter } from "@/components/public-footer";
 import { isProductionSite, productionTrader, workspaceBillingEnabled } from "@/server/public-site";
-export const metadata = { title: "Privacy and your data" };
+export const metadata = {
+  title: "Privacy and your data",
+  description: "Learn how CGT Tracker handles your broker files, saved trades and account details, how long records are kept, and how to request a copy or deletion.",
+};
 
 export default function Privacy() {
   const production = isProductionSite();

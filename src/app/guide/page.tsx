@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   title: "UK Capital Gains Tax Guide for Investors",
   description:
     "A plain-English guide to UK Capital Gains Tax rules for self-directed investors. Learn about the Section 104 pool, 30-day bed and breakfast rule, annual exempt amounts, and how to report on your SA108 self-assessment.",
-  alternates: { canonical: "https://www.cgttracker.com/guide" },
 };
 
 const GUIDE_PAGES = [

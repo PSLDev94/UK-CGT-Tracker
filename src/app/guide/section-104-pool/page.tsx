@@ -7,9 +7,6 @@ export const metadata: Metadata = {
   title: "What is a Section 104 Pool? UK CGT Explained with Examples",
   description:
     "A plain-English guide to HMRC's Section 104 pool rule for UK investors. Includes worked examples showing exactly how to calculate your average cost when you buy shares in multiple tranches.",
-  alternates: {
-    canonical: "https://www.cgttracker.com/guide/section-104-pool",
-  },
 };
 
 const sellAllAnswer = "Selling your entire holding empties the tax pool only if all the shares sold are matched to it. A same-day purchase or eligible repurchase within 30 days can match part or all of the sale, leaving shares and cost in the pool.";
@@ -121,8 +118,10 @@ export default function Section104PoolPage() {
 
       <h2>Example 1: Building a Pool</h2>
       <p>
-        Sarah invests in Lloyds Banking Group (LLOY) through her Trading 212
-        account over several months:
+        Sarah buys ordinary shares of the same class in one company through a
+        taxable account. In this example her broker charges £1.50 on each
+        purchase. Assume there is no stamp duty, selling fee or other cost.
+        For your own trades, use the charges on each contract note.
       </p>
 
       <div
@@ -172,7 +171,7 @@ export default function Section104PoolPage() {
               <td className="px-4 py-2 text-right">£0.5230</td>
             </tr>
             <tr>
-              <td className="px-4 py-2">15 Mar 2025</td>
+              <td className="px-4 py-2">14 Mar 2025</td>
               <td className="px-4 py-2">Buy</td>
               <td className="px-4 py-2 text-right">300</td>
               <td className="px-4 py-2 text-right">£0.58</td>
@@ -182,7 +181,7 @@ export default function Section104PoolPage() {
               <td className="px-4 py-2 text-right">£0.5463</td>
             </tr>
             <tr>
-              <td className="px-4 py-2">22 Jun 2025</td>
+              <td className="px-4 py-2">23 Jun 2025</td>
               <td className="px-4 py-2">Buy</td>
               <td className="px-4 py-2 text-right">200</td>
               <td className="px-4 py-2 text-right">£0.55</td>
@@ -198,14 +197,13 @@ export default function Section104PoolPage() {
       <p>
         After three purchases, Sarah has a Section 104 pool of{" "}
         <strong>1,000 shares</strong> with a total cost of{" "}
-        <strong>£548.50</strong>. Her average cost per share is £0.5485. Note
-        that the dealing fees (£1.50 each) are included in the pool cost — this
-        is an allowable expense under HMRC rules.
+        <strong>£548.50</strong>. That includes £544.00 for the shares and £4.50
+        in purchase fees. Her average cost per share is £0.5485.
       </p>
 
       <h2>Example 2: Selling from the Pool</h2>
       <p>
-        In September 2025, Sarah sells 400 shares of LLOY at £0.65 per share. No
+        In September 2025, Sarah sells 400 of these shares at £0.65 each. No
         same-day or 30-day match applies, so the disposal is matched against the
         Section 104 pool.
       </p>

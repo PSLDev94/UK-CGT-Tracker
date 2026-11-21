@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   title: "UK CGT Calculator for Shares | CGT Tracker",
   description:
     "Calculate gains and losses on ordinary shares across taxable broker accounts. Review supported broker CSVs and trace the same-day, 30-day and Section 104 purchases behind each sale.",
-  alternates: { canonical: "https://www.cgttracker.com/" },
 };
 
 const application = {

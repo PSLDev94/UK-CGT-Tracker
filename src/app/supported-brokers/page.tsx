@@ -11,7 +11,10 @@ import {
 import { IBKR_HEADERS } from "@/domain/imports/additional-brokers";
 import { NATIVE_GUIDANCE } from "@/domain/imports/native";
 
-export const metadata = { title: "Supported brokers and CSV exports" };
+export const metadata = {
+  title: "Supported brokers and CSV exports",
+  description: "Find the CSV export for Trading 212, Freetrade, Hargreaves Lansdown, Interactive Investor, Interactive Brokers or AJ Bell, and see when you need contract notes.",
+};
 
 const FILE_EXAMPLES: Record<
   BrokerId,

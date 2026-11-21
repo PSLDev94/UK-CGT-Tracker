@@ -2,6 +2,14 @@
 
 Prepared 17 November 2026 for an independent UK tax reviewer. This is implementation evidence, not an accountant's approval. The application reports share gains/losses and matching evidence; it does not calculate a complete tax liability or submit a return.
 
+## Public guidance checked on 21 November 2026
+
+| Public example | Figures and rule checked | Primary reference |
+| --- | --- | --- |
+| Section 104 pool | Hypothetical broker, £1.50 per purchase and no other costs. Three purchases cost £544 plus £4.50 in fees. Selling 400 of 1,000 shares uses £219.40 of the £548.50 pool. £260 proceeds give a £40.60 gain. The remaining pool holds 600 shares costing £329.10. A subsequent purchase of 400 for £281.50 brings the pool to £610.60. | [HMRC HS284, section 4](https://www.gov.uk/government/publications/shares-and-capital-gains-tax-hs284-self-assessment-helpsheet/hs284-shares-and-capital-gains-tax-2026) · [HMRC on incidental acquisition costs](https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg15250) |
+| Thirty-day repurchase | A UK-resident investor sells 200 shares for £5 each and buys 200 of the same class on day 15 for £4.50 each. With no fees or competing matches, £1,000 proceeds less £900 matched cost gives a £100 gain. Matching to the £600 pool would instead have given a £400 gain. The repurchase cost exceeds the pool cost by £300 and the original pool remains intact. | [HMRC HS284, sections 2 and 3](https://www.gov.uk/government/publications/shares-and-capital-gains-tax-hs284-self-assessment-helpsheet/hs284-shares-and-capital-gains-tax-2026) |
+| Loss-only 2025–26 return | One listed-share sale for £900 and £1,200 allowable costs gives a £300 loss. A person already filing Self Assessment completes SA108 to claim that loss even with no gains and proceeds below £50,000. Someone outside Self Assessment who has never made a gain can claim by writing to HMRC. | [2025–26 SA108 notes, page 1](https://assets.publishing.service.gov.uk/media/6a02e5df4fb0713aa63ea77c/SA108-Notes-2026.pdf) · [HMRC on reporting losses](https://www.gov.uk/capital-gains-tax/losses) |
+
 ## External reference cases
 
 `tests/hmrc-reference.test.ts` adapts the quantities and calendar intervals in [HMRC CG51560 examples 1–3](https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg51560). Dates move into supported years. Monetary values below are independently invented for tests, not figures from HMRC. All three tests pass.

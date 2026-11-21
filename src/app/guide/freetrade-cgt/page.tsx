@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: "Freetrade Capital Gains Tax Guide for UK Investors",
   description:
     "How to calculate your capital gains tax from Freetrade trades. Step-by-step guide to exporting your CSV and applying HMRC rules.",
-  alternates: { canonical: "https://www.cgttracker.com/guide/freetrade-cgt" },
 };
 
 export default function FreetradeCGTPage() {
@@ -217,16 +216,17 @@ export default function FreetradeCGTPage() {
 
       <div className={`${styles.referenceBox} my-8 not-prose`}>
         <p className="text-sm text-green-900">
-          <strong>Make it easy:</strong> Selected Freetrade GBP ordinary-share
-          layouts are available for preview testing. Unsupported rows block
-          saving. Reviewed trades use{" "}
+          CGT Tracker reads supported GBP ordinary-share trades from the
+          Freetrade Activity Feed CSV. Check any flagged fees or currency
+          conversions against your contract notes. Unsupported rows block
+          saving. After you save the trades, the calculation applies{" "}
           <Link
             href="/guide/bed-and-breakfast-rule"
             className="underline font-medium"
           >
             same-day and 30-day matching rules
           </Link>
-          , build your Section 104 pools, and review calculation evidence.
+          {" and Section 104 pooling. "}
           {publicBillingMode() === "unavailable" ? "The CSV shows" : "The CSV and PDF evidence show"} gains and losses on the trades you imported.
         </p>
       </div>

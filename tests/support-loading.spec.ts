@@ -17,7 +17,8 @@ test("the support form waits for its handler and preserves the message on the fi
     return route.fulfill({ json: { accepted: true } });
   });
   try {
-    await page.goto("/contact", { waitUntil: "commit" });
+    const response = await page.goto("/contact", { waitUntil: "commit" });
+    expect(response?.headers()["cache-control"]).toContain("no-transform");
     await expect(page.locator("#contact-message")).toBeDisabled();
     await expect(
       page.getByRole("button", { name: "Send message" }),

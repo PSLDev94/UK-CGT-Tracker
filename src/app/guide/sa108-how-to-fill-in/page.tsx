@@ -10,9 +10,6 @@ export const metadata: Metadata = {
   title: "How to Fill in SA108 for Shares and Investments",
   description:
     "Step-by-step guide to completing the HMRC SA108 supplementary page for capital gains from shares. Which boxes to fill, what figures to use, and the 31 January deadline.",
-  alternates: {
-    canonical: "https://www.cgttracker.com/guide/sa108-how-to-fill-in",
-  },
 };
 
 export default function SA108GuidePage() {

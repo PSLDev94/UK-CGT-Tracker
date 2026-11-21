@@ -7,9 +7,6 @@ export const metadata: Metadata = {
   title: "The 30-Day Bed & Breakfast Rule: UK CGT Guide 2025-26",
   description:
     "Sold shares and bought them back within 30 days? HMRC's bed and breakfast rule changes how your gain is calculated. Full guide with examples.",
-  alternates: {
-    canonical: "https://www.cgttracker.com/guide/bed-and-breakfast-rule",
-  },
 };
 
 export default function BedAndBreakfastRulePage() {
@@ -163,8 +160,9 @@ export default function BedAndBreakfastRulePage() {
 
       <h2>Example 2: A Gain Being Affected</h2>
       <p>
-        Emma owns 200 shares of Barclays (BARC) with a pool cost of £600 (£3.00
-        per share). She sells and rebuys at a lower price:
+        Emma owns 200 Barclays shares with a pool cost of £600 (£3.00 per
+        share). She stays UK resident, trades the same share class and has no
+        other purchases to match. Assume there are no fees.
       </p>
 
       <div className="bg-gray-50 border rounded-lg p-6 my-6 not-prose">
@@ -193,9 +191,11 @@ export default function BedAndBreakfastRulePage() {
         </ul>
       </div>
       <p>
-        In this case, the B&amp;B rule actually <em>reduces</em> Emma&apos;s
-        gain (from £400 to £100) because she repurchased at a lower price. The
-        remaining pool cost of £600 is preserved for future disposals. That cost will be available for a later sale matched to the pool.
+        The £4.50 repurchase cost is £1.50 higher per share than the £3.00
+        pool cost. Across 200 shares, that increases the matched cost by £300
+        and reduces the gain from £400 to £100. The £5.00 sale price still
+        exceeds the repurchase cost, so Emma has a gain of 50p per share.
+        Her pool retains its 200 shares and £600 cost for a later disposal.
       </p>
 
       <h2>

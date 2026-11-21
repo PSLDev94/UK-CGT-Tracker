@@ -27,6 +27,24 @@ export function publicSearchHost(host: string | null) {
   return isProductionSite() && host?.toLowerCase() === "www.cgttracker.com";
 }
 
-export function publicSearchPath(path: string) {
-  return path === "/" || /^\/(pricing|supported-brokers|sample-calculation|contact|privacy|terms|guide|tools)(\/|$)/.test(path);
-}
+// Only actual public HTML pages belong in the sitemap or receive indexing directives.
+export const publicSearchPaths: readonly string[] = [
+  "/",
+  "/supported-brokers",
+  "/sample-calculation",
+  "/pricing",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/guide",
+  "/guide/bed-and-breakfast-rule",
+  "/guide/cgt-rates-2025-26",
+  "/guide/freetrade-cgt",
+  "/guide/hargreaves-lansdown-cgt",
+  "/guide/sa108-how-to-fill-in",
+  "/guide/section-104-pool",
+  "/guide/trading-212-cgt",
+  "/tools/bed-and-breakfast-calculator",
+  "/tools/cgt-allowance-checker",
+  "/tools/section-104-calculator",
+];

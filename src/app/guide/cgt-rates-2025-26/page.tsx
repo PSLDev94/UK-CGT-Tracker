@@ -8,9 +8,6 @@ export const metadata: Metadata = {
   title: "UK Capital Gains Tax Rates 2025-26 on Shares",
   description:
     "UK CGT rates on shares for 2025-26: 18% basic rate, 24% higher rate. Includes the October 2024 budget changes and how to calculate your bill.",
-  alternates: {
-    canonical: "https://www.cgttracker.com/guide/cgt-rates-2025-26",
-  },
 };
 
 export default function CGTRatesPage() {

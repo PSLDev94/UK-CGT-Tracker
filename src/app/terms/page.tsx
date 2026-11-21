@@ -5,7 +5,10 @@ import { PublicFooter } from "@/components/public-footer";
 import { contractTitle, subscriptionTerms } from "@/domain/reports/subscription-terms";
 import { isProductionSite, productionTrader, publicBillingMode } from "@/server/public-site";
 
-export const metadata = { title: "Service terms" };
+export const metadata = {
+  title: "Service terms",
+  description: "Read the terms for using CGT Tracker, including the scope of its share calculations, annual PDF subscriptions, cancellation and how to get help.",
+};
 
 export default function Terms() {
   const trader = productionTrader();
